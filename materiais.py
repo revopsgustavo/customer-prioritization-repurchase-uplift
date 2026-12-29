@@ -23,7 +23,8 @@ s=[
 ['Apêndice   /   O que a fila mede','90 dias de acompanhamento','O intervalo mediano entre pedidos foi 22 dias e o percentil 90 foi 105 dias no desenvolvimento. O trimestre cobre a maioria dos retornos observados.','Entram todos com pedido identificado anterior ao corte. Créditos reduzem o valor na data de registro e preservam o evento de compra.',U],
 ['Apêndice   /   Como medir o efeito','Cada cliente conta no seu grupo','O experimento sorteou um terço para cada opção. A avaliação das regras usa metade da base, separada por braço antes do treino.','Para cada regra, triplique o gasto de quem recebeu a opção indicada e atribua zero aos demais. Tire a média de todos e compare com o controle.',H]]
 json.dump([s,[{'name':i,'values':[round(x*100,1) for x in z[z.politica==i].parcela]} for i in ['RFM','Floresta','Valor']]],open('raw/slides.json','w'))
-for name in ['Resumo','LinkedIn']:
+import carrossel
+for name in ['Resumo']:
  mobile=name=='LinkedIn'
  c=Canvas(name+'.pdf',pagesize=(540,720) if mobile else (595,842))
  for group in ([[i] for i in range(9)] if mobile else [[0,1,3,4],[5,6,7,8]]):
